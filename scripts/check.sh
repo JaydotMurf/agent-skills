@@ -48,7 +48,7 @@ n=0
 while IFS= read -r f; do
   bash -n "$f" 2>/dev/null || { note "SYNTAX: $f"; fails=$((fails+1)); }
   n=$((n+1))
-done < <(find skills scripts tests -name '*.sh')
+done < <(find skills scripts -name '*.sh')
 note "checked $n shell scripts"
 
 # --- 2. python syntax ---

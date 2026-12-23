@@ -70,7 +70,7 @@ if [ "$ACTION" = list ]; then
 fi
 
 say() { printf '%s\n' "$1"; }
-run() { if [ "$DRY_RUN" -eq 1 ]; then echo "  [dry-run] $*"; else eval "$@"; fi; }
+run() { if [ "$DRY_RUN" -eq 1 ]; then printf '  [dry-run]'; printf ' %q' "$@"; echo; else "$@"; fi; }
 
 # points_into_repo TARGET — true if TARGET is a symlink resolving under REPO_ROOT.
 points_into_repo() {
@@ -89,7 +89,7 @@ prune_stale_links() {
   for link in "$DEST"/*; do
     [ -L "$link" ] && [ ! -e "$link" ] || continue
     case "$(readlink "$link")" in
-      "$REPO_ROOT"/skills/*) run rm -f "'$link'"; pruned=$((pruned+1)) ;;
+      "$REPO_ROOT"/skills/*) run rm -f "$link"; pruned=$((pruned+1)) ;;
     esac
   done
 }
@@ -101,9 +101,9 @@ if [ "$ACTION" = uninstall ]; then
     name="$(basename "$src")"
     target="$DEST/$name"
     if points_into_repo "$target"; then
-      run rm -f "'$target'"; removed=$((removed+1))
+      run rm -f "$target"; removed=$((removed+1))
     elif [ -e "$target" ] && [ "$FORCE" -eq 1 ]; then
-      run rm -rf "'$target'"; removed=$((removed+1))
+      run rm -rf "$target"; removed=$((removed+1))
     fi
   done
   say "Uninstalled $removed skill(s) from $DEST, plus $pruned stale link(s)"
@@ -122,11 +122,11 @@ for src in "${skills[@]}"; do
 
   if [ -L "$target" ]; then
     # existing symlink — safe to replace (re-point at current repo path)
-    run rm -f "'$target'"; relinked=$((relinked+1))
+    run rm -f "$target"; relinked=$((relinked+1))
   elif [ -e "$target" ]; then
     # existing real file/dir (e.g. an old hand-copied skill)
     if [ "$FORCE" -eq 1 ]; then
-      run rm -rf "'$target'"
+      run rm -rf "$target"
     else
       say "  skip  $name — a real directory already exists (use --force to replace)"
       skipped=$((skipped+1)); continue
@@ -134,9 +134,9 @@ for src in "${skills[@]}"; do
   fi
 
   if [ "$MODE" = symlink ]; then
-    run ln -s "'$src'" "'$target'"
+    run ln -s "$src" "$target"
   else
-    run cp -R "'$src'" "'$target'"
+    run cp -R "$src" "$target"
   fi
   installed=$((installed+1))
 done

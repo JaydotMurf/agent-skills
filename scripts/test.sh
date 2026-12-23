@@ -43,8 +43,8 @@ DUMMY_ENV="$(mktemp)"
 cat > "$DUMMY_ENV" <<'EOF'
 PERPLEXITY_API_KEY=dummy
 EOF
-TMP_PROJECT=""
-trap 'rm -f "$DUMMY_ENV"; [[ -n "$TMP_PROJECT" ]] && rm -rf "$TMP_PROJECT"' EXIT
+TMP_ROOT=""
+trap 'rm -f "$DUMMY_ENV"; [[ -n "$TMP_ROOT" ]] && rm -rf "$TMP_ROOT"' EXIT
 
 echo "== clean no-key failure (scrubbed env, /dev/null env file) =="
 expect_fail_contains "current-info-search no key"   /dev/null "no API key" -- bash skills/core-infrastructure/current-info-search/search.sh "q"
@@ -54,12 +54,14 @@ expect_fail_contains "search usage (no question)"   "$DUMMY_ENV" "usage"   -- ba
 
 echo "== installer (temporary directory) =="
 # install.sh must link every skill, clear a stale link into this repo, and leave
-# a broken link that points somewhere else alone.
-TMP_PROJECT="$(mktemp -d)"
+# a broken link that points somewhere else alone. The path holds an apostrophe
+# and a command substitution, which the installer must treat as plain text.
+TMP_ROOT="$(mktemp -d)"
+TMP_PROJECT="$TMP_ROOT/it's \$(touch injected)"
 mkdir -p "$TMP_PROJECT/.claude/skills"
 ln -s "$REPO_ROOT/skills/retired-category/retired-skill" "$TMP_PROJECT/.claude/skills/retired-skill"
 ln -s /nonexistent/elsewhere "$TMP_PROJECT/.claude/skills/not-ours"
-bash scripts/install.sh --project "$TMP_PROJECT" >/dev/null 2>&1
+if bash scripts/install.sh --project "$TMP_PROJECT" >/dev/null 2>&1; then green "installer exits zero"; else red "installer exits zero" "rc=$?"; fi
 want="$(find skills -mindepth 3 -maxdepth 3 -name SKILL.md | wc -l)"
 got="$(find "$TMP_PROJECT/.claude/skills/" -mindepth 2 -maxdepth 2 -path '*/SKILL.md' -follow 2>/dev/null | wc -l)"
 if [[ "$want" -eq "$got" ]]; then green "links every skill"; else red "links every skill" "want $want, got $got"; fi

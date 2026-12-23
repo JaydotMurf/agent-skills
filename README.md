@@ -18,7 +18,7 @@ Most agent setups keep their knowledge in one sprawling system prompt that gets 
 ```mermaid
 flowchart TD
     start{How big is the work?} -->|Too big for one session| wayfinder["/wayfinder<br/>map of decision tickets"]
-    start -->|Fits one session, plan still open| grill["/grill-with-docs<br/>settled plan and terms"]
+    start -->|Fits one session, plan still open| grill["/grill-with-docs in a repo<br/>grilling anywhere else"]
     start -->|Small and clear| build
     wayfinder --> prd
     grill --> unsure{Only running code<br/>can settle it?}
