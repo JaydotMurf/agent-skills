@@ -108,12 +108,10 @@ done < <(find runbooks -name RUNBOOK.md)
 note "checked $n runbook references"
 
 # --- 7. writing rules (non-vendored SKILL.md + RUNBOOK.md) ---
-# my-voice is exempt: its job is to enumerate the AI-isms to avoid.
 section 7 "writing rules (no inline bold, no AI-isms)"
 n=0
 while IFS= read -r f; do
   under_vendored "$f" && continue
-  [[ "$f" == *"/my-voice/SKILL.md" ]] && continue
   n=$((n+1))
   if grep -nE '\*\*|[^a-z-]leverage|[^a-z-]utilize|seamless|cutting-edge' "$f" >/dev/null 2>&1; then
     note "WRITING: $f"

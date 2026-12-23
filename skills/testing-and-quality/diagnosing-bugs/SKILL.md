@@ -88,7 +88,7 @@ Required before declaring done:
 - Throwaway prototypes deleted.
 - The correct hypothesis is stated in the commit or PR message.
 
-Then ask: what would have prevented this bug? If the answer involves architectural change, hand off to `/improve-codebase-architecture` with the specifics — after the fix is in, not before.
+Then ask: what would have prevented this bug? If the answer involves architectural change, use `/codebase-design` to rework the boundary — after the fix is in, not before.
 
 ## Guardrails
 

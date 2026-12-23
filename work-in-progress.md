@@ -1,5 +1,7 @@
 # agent-skills — Work In Progress
 
+> Historical: this describes the library before the December 2026 trim from 58 top-level skills to 15. For the current state see [README.md](README.md) and [CHANGELOG.md](CHANGELOG.md).
+
 A living development map of the agent-skills project: what it is, what is built, what is underway, and where it is going. This file is the single source of truth for project state and is the basis from which the public README will be written before go-live.
 
 Last updated: 2026-07-02 (all 19 vendored skills adopted natively; library is 58/58 native; handoff and starting-project-session share a handoff discovery convention).

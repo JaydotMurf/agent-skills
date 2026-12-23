@@ -44,8 +44,8 @@ Skills that are too vague, too narrow, or require internal access will be closed
 
 ## Continuous integration
 
-Quality is enforced in three tiers. The first tier is the merge gate and runs on
-every push and pull request; the other two run on demand.
+Quality is enforced in two tiers. The first is the merge gate and runs on every
+push and pull request; the second is updated on demand.
 
 ### Tier 1 — deterministic gate (runs in CI)
 
@@ -65,9 +65,9 @@ procedures for inline bold and AI-isms. Vendored skills (those marked
 `standard: upstream-vendored`) are exempt from the authoring and writing-rule
 gates but still syntax-checked.
 
-`test.sh` runs the Python selftests and drives each script-bearing skill through
-its no-key failure and argument-validation paths in a scrubbed environment, plus
-the HTML offline-safety check. No keys, no network, no spend.
+`test.sh` drives each script-bearing skill through its no-key failure and
+argument-validation paths in a scrubbed environment, and checks the installer
+against a temporary directory. No keys, no network, no spend.
 
 If you add or move a skill, regenerate the manifest so the freshness check stays
 green:
@@ -76,14 +76,7 @@ green:
 bash scripts/gen-index.sh --write
 ```
 
-### Tier 2 — behavioral evals (on demand)
-
-`tests/evals/` scores skills and runbooks against rubrics drawn from their own
-Verification standards. `tests/evals/run.sh --validate` is free and offline; the
-judged run spends tokens and is intentionally kept off the merge gate. See
-`tests/evals/README.md`.
-
-### Tier 3 — verification ledger
+### Tier 2 — verification ledger
 
 `docs/verification-ledger.md` records dated evidence from real paid or
 hardware-dependent runs. Update a skill's row when you validate it live.
