@@ -1,15 +1,7 @@
 # Meta-prompts
 
-The build prompts that generate each skill and runbook in this library. They are the source of record: a skill is produced by running its build prompt against an agent, then packaged to this repo's authoring standard.
+The build prompts behind skills in this library that were generated from one. Running a build prompt against an agent, then packaging the result to this repo's authoring standard, produces the skill.
 
-Layout mirrors `skills/`, with one file per primitive:
-
-```
-meta-prompts/
-  core-infrastructure/<skill-name>.md
-  research-and-thinking/<skill-name>.md
-  ...
-  runbooks/<runbook-name>.md
-```
+The layout mirrors `skills/`: `meta-prompts/<category>/<skill-name>.md`. Only [current-info-search](core-infrastructure/current-info-search.md) has one at present; the other skills were written directly or adopted from an upstream library.
 
 Keeping the build prompt lets a skill be regenerated or improved later without reconstructing the original intent.

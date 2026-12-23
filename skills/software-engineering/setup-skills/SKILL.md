@@ -38,7 +38,7 @@ Assume the user does not know what these terms mean. Each section starts with a 
 
 Section A — Issue tracker.
 
-Explainer: "The issue tracker is where issues live for this repo. Skills like `/to-issues`, `/triage`, and `/to-prd` need to know whether to call `gh issue create`, write a markdown file under `.scratch/`, or follow some other workflow."
+Explainer: "The issue tracker is where issues live for this repo. Skills like `/to-issues`, `/to-prd`, and `/wayfinder` need to know whether to call `gh issue create`, write a markdown file under `.scratch/`, or follow some other workflow."
 
 Default posture: if a `git remote` points at GitHub, propose GitHub. If it points at GitLab, propose GitLab.
 
@@ -48,11 +48,9 @@ Options:
 - Local markdown — issues live as files under `.scratch/<feature>/`.
 - Other (Jira, Linear, etc.) — ask the user to describe the workflow in one paragraph.
 
-For GitHub and GitLab only, ask one follow-up about whether external PRs are a triage surface.
-
 Section B — Triage label vocabulary.
 
-Explainer: "When `/triage` processes an issue, it applies labels matching the five canonical roles. If your repo uses different label names, map them here."
+Explainer: "Skills label the issues they publish using five canonical roles; `/to-prd` and `/to-issues` apply `ready-for-agent`. If your repo uses different label names, map them here."
 
 The five canonical roles and their defaults:
 - `needs-triage`
@@ -95,7 +93,7 @@ The `## Agent skills` block:
 
 ### Issue tracker
 
-[one-line summary of where issues are tracked, plus whether external PRs are a triage surface]. See `docs/agents/issue-tracker.md`.
+[one-line summary of where issues are tracked]. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

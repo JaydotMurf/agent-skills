@@ -48,7 +48,7 @@ n=0
 while IFS= read -r f; do
   bash -n "$f" 2>/dev/null || { note "SYNTAX: $f"; fails=$((fails+1)); }
   n=$((n+1))
-done < <(find skills scripts tests -name '*.sh')
+done < <(find skills scripts -name '*.sh')
 note "checked $n shell scripts"
 
 # --- 2. python syntax ---
@@ -108,12 +108,10 @@ done < <(find runbooks -name RUNBOOK.md)
 note "checked $n runbook references"
 
 # --- 7. writing rules (non-vendored SKILL.md + RUNBOOK.md) ---
-# my-voice is exempt: its job is to enumerate the AI-isms to avoid.
 section 7 "writing rules (no inline bold, no AI-isms)"
 n=0
 while IFS= read -r f; do
   under_vendored "$f" && continue
-  [[ "$f" == *"/my-voice/SKILL.md" ]] && continue
   n=$((n+1))
   if grep -nE '\*\*|[^a-z-]leverage|[^a-z-]utilize|seamless|cutting-edge' "$f" >/dev/null 2>&1; then
     note "WRITING: $f"

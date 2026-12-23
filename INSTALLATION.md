@@ -21,7 +21,9 @@ Useful flags:
 - `--force` replaces an existing hand-copied skill directory, not just an existing symlink.
 - `--dry-run` prints what it would do and changes nothing; `--list` prints the installable skills; `--uninstall` removes the ones this repo installed.
 
-Nested sub-skills (for example `frontend-taste/<sub>/SKILL.md`) install inside their parent and are loaded on demand, not as separate top-level skills.
+After pulling an update, run `scripts/install.sh` again. It links new skills and removes links to skills that have left the library; links that point elsewhere are left alone. Copies made with `--copy` are not cleaned up, so delete those by hand.
+
+Nested sub-skills (`<skill>/<sub>/SKILL.md`) install inside their parent and are loaded on demand, not as separate top-level skills.
 
 ---
 
@@ -36,7 +38,7 @@ Use these to install a single skill by hand, or into a harness other than Claude
 Available in every Claude Code project on your machine.
 
 ```bash
-cp -r skills/starting-project-session ~/.claude/skills/starting-project-session
+cp -r skills/agent-operations/starting-project-session ~/.claude/skills/starting-project-session
 ```
 
 Invoke it in any Claude Code session:
@@ -55,7 +57,7 @@ Scoped to a single project. Useful when a skill is specific to one repo or when 
 
 ```bash
 mkdir -p .claude/skills
-cp -r /path/to/agent-skills/skills/starting-project-session .claude/skills/
+cp -r /path/to/agent-skills/skills/agent-operations/starting-project-session .claude/skills/
 ```
 
 ---

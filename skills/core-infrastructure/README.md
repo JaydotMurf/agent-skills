@@ -1,7 +1,7 @@
 # Core Infrastructure
 
-The primitives other skills call. Build these first, because several skills and most runbooks in this library depend on them.
+Primitives that other skills can call.
 
-Expected: 5 skills.
+- [current-info-search](current-info-search/SKILL.md): answer questions about fast-moving topics through the Perplexity API, with dated sources. (open-skills)
 
-Skills are generated one at a time from the build prompts under `meta-prompts/core-infrastructure/`. Each lands in its own folder here as `core-infrastructure/<skill-name>/SKILL.md`.
+The build prompt behind it is [meta-prompts/core-infrastructure/current-info-search.md](../../meta-prompts/core-infrastructure/current-info-search.md).

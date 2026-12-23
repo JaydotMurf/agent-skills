@@ -5,7 +5,7 @@
 # but Claude Code only scans a flat directory: ~/.claude/skills/<skill>/SKILL.md
 # (global) or <project>/.claude/skills/<skill>/SKILL.md (project). This script
 # flattens the taxonomy into that location so every top-level skill shows up in
-# a fresh session. Nested sub-skills (e.g. frontend-taste/<sub>/SKILL.md) ride
+# a fresh session. Nested sub-skills (<skill>/<sub>/SKILL.md) ride
 # along inside their parent skill folder and are not installed as their own
 # top-level skill, which matches how they are meant to load.
 #
@@ -70,7 +70,7 @@ if [ "$ACTION" = list ]; then
 fi
 
 say() { printf '%s\n' "$1"; }
-run() { if [ "$DRY_RUN" -eq 1 ]; then echo "  [dry-run] $*"; else eval "$@"; fi; }
+run() { if [ "$DRY_RUN" -eq 1 ]; then printf '  [dry-run]'; printf ' %q' "$@"; echo; else "$@"; fi; }
 
 # points_into_repo TARGET — true if TARGET is a symlink resolving under REPO_ROOT.
 points_into_repo() {
@@ -80,24 +80,40 @@ points_into_repo() {
   case "$real" in "$REPO_ROOT"/*|"$REPO_ROOT") return 0 ;; *) return 1 ;; esac
 }
 
+# prune_stale_links — remove links into this repo whose skill no longer exists,
+# for example after a skill is retired and the repo is pulled. Compares the raw
+# link text, because a removed category folder cannot be resolved with cd.
+pruned=0
+prune_stale_links() {
+  local link
+  for link in "$DEST"/*; do
+    [ -L "$link" ] && [ ! -e "$link" ] || continue
+    case "$(readlink "$link")" in
+      "$REPO_ROOT"/skills/*) run rm -f "$link"; pruned=$((pruned+1)) ;;
+    esac
+  done
+}
+
 if [ "$ACTION" = uninstall ]; then
+  prune_stale_links
   removed=0
   for src in "${skills[@]}"; do
     name="$(basename "$src")"
     target="$DEST/$name"
     if points_into_repo "$target"; then
-      run rm -f "'$target'"; removed=$((removed+1))
+      run rm -f "$target"; removed=$((removed+1))
     elif [ -e "$target" ] && [ "$FORCE" -eq 1 ]; then
-      run rm -rf "'$target'"; removed=$((removed+1))
+      run rm -rf "$target"; removed=$((removed+1))
     fi
   done
-  say "Uninstalled $removed skill(s) from $DEST"
+  say "Uninstalled $removed skill(s) from $DEST, plus $pruned stale link(s)"
   exit 0
 fi
 
 # install
 say "Installing ${#skills[@]} skills into $DEST  (mode: $MODE)"
 [ "$DRY_RUN" -eq 1 ] || mkdir -p "$DEST"
+prune_stale_links
 
 installed=0 relinked=0 skipped=0
 for src in "${skills[@]}"; do
@@ -106,11 +122,11 @@ for src in "${skills[@]}"; do
 
   if [ -L "$target" ]; then
     # existing symlink — safe to replace (re-point at current repo path)
-    run rm -f "'$target'"; relinked=$((relinked+1))
+    run rm -f "$target"; relinked=$((relinked+1))
   elif [ -e "$target" ]; then
     # existing real file/dir (e.g. an old hand-copied skill)
     if [ "$FORCE" -eq 1 ]; then
-      run rm -rf "'$target'"
+      run rm -rf "$target"
     else
       say "  skip  $name — a real directory already exists (use --force to replace)"
       skipped=$((skipped+1)); continue
@@ -118,13 +134,13 @@ for src in "${skills[@]}"; do
   fi
 
   if [ "$MODE" = symlink ]; then
-    run ln -s "'$src'" "'$target'"
+    run ln -s "$src" "$target"
   else
-    run cp -R "'$src'" "'$target'"
+    run cp -R "$src" "$target"
   fi
   installed=$((installed+1))
 done
 
 say ""
-say "Done. installed/updated: $installed   (of which relinked: $relinked)   skipped: $skipped"
+say "Done. installed/updated: $installed   (of which relinked: $relinked)   skipped: $skipped   stale links removed: $pruned"
 say "Open a fresh Claude Code session; the skills are invocable as /<skill-name>."

@@ -4,6 +4,30 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ---
 
+## [2.0.0] — 2026-12-23
+
+### Removed
+
+- 43 of 58 top-level skills, and the video, web-publishing, and writing categories.
+- All 7 runbooks, whose steps depended on retired skills.
+- The Tier 2 evals under `tests/evals/`, because every case targeted a retired skill or runbook.
+- Provider keys in `.env.example` that no remaining skill reads.
+
+Everything removed is still in git at commit `48651bd`.
+
+### Added
+
+- A README guide to which skill to use when, with a flow diagram.
+- `scripts/install.sh` now removes links to skills that have left the library.
+- Installer tests in `scripts/test.sh`.
+
+### Changed
+
+- References in `setup-skills`, `grill-with-docs`, and `diagnosing-bugs` now point to skills that remain.
+- `setup-skills` no longer asks whether external pull requests are a triage surface, because only the retired `triage` skill read the answer.
+
+---
+
 ## [1.1.0] — 2026-06-01
 
 ### Changed

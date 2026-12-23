@@ -6,6 +6,8 @@ This repo's authoring standard requires six elements in every native skill: fron
 
 ## Status
 
+This is a record of the July 2026 adoption. Several skills named below were retired in December 2026; the [README](../README.md) lists the current set.
+
 All 19 have now been adopted natively. Each carries all six elements, the `standard: upstream-vendored` marker has been dropped (the `source:` provenance is kept), and there are no vendored skills remaining. The `check.sh` gate now holds every skill in the library to the full authoring and writing-rule standard.
 
 The adoption ran in batches: `codebase-design` (PR #22); `visual-plan` and `visual-recap`, which also had their inline bold stripped to clear the writing-rule gate (PR #23); the four `research-and-thinking` interview and teaching skills — `grilling`, `grill-me`, `grill-with-docs`, `teach` (PR #26); `testing-and-quality/tdd` and `diagnosing-bugs` (PR #27); the three `agent-operations` skills — `ask-workflow`, `handoff`, `writing-great-skills` (PR #28); and the seven `software-engineering` skills — `improve-codebase-architecture`, `domain-modeling`, `prototype`, `setup-skills`, `to-issues`, `to-prd`, `triage`.

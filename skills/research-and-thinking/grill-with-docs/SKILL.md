@@ -9,7 +9,7 @@ source: mattpocock
 
 # Grill With Docs
 
-An interview for sharpening plans that live in a codebase. Unlike `/grill-me`, this skill is stateful — it retains what it learns in `CONTEXT.md` and ADRs.
+An interview for sharpening plans that live in a codebase. Unlike `/grilling` on its own, this skill is stateful — it retains what it learns in `CONTEXT.md` and ADRs.
 
 ## Steps
 
@@ -19,7 +19,7 @@ Run a `/grilling` session, using the `/domain-modeling` skill.
 
 ## Guardrails
 
-- Never use this skill without a codebase present; use `/grill-me` instead.
+- Never use this skill without a codebase present; use `/grilling` instead.
 - Never batch CONTEXT.md updates — write each resolved term immediately as it lands.
 
 ## Output contract

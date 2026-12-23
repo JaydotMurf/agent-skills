@@ -110,9 +110,9 @@ scope and lives globally; a procedure that belongs to a repository, such as how 
 safe commands and seed data for that project, has project scope and lives with the project. One skill
 performs one action, such as formatting a specification or running a single validation script. When a
 skill accumulates reference material not needed on every run, push it down the information hierarchy:
-this repository's `skills/writing-great-skills` defines three rungs, an in-skill step, an in-skill
+this repository's practice defines three rungs, an in-skill step, an in-skill
 reference consulted on demand, and an external reference reached by a pointer and loaded only when the
-pointer fires (repo practice). An all-reference skill with no procedural flow still satisfies the
+pointer fires. An all-reference skill with no procedural flow still satisfies the
 numbered-steps requirement with a single step that loads and applies the reference wrapper (repo
 practice).
 
