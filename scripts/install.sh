@@ -81,13 +81,14 @@ points_into_repo() {
 }
 
 # prune_stale_links — remove links into this repo whose skill no longer exists,
-# for example after a skill is retired and the repo is pulled. Compares the raw
+# for example after a skill is retired and the repo is pulled. Tests for SKILL.md
+# because git keeps a retired folder that holds ignored files. Compares the raw
 # link text, because a removed category folder cannot be resolved with cd.
 pruned=0
 prune_stale_links() {
   local link
   for link in "$DEST"/*; do
-    [ -L "$link" ] && [ ! -e "$link" ] || continue
+    [ -L "$link" ] && [ ! -e "$link/SKILL.md" ] || continue
     case "$(readlink "$link")" in
       "$REPO_ROOT"/skills/*) run rm -f "$link"; pruned=$((pruned+1)) ;;
     esac

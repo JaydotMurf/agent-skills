@@ -60,12 +60,20 @@ TMP_ROOT="$(mktemp -d)"
 TMP_PROJECT="$TMP_ROOT/it's \$(touch injected)"
 mkdir -p "$TMP_PROJECT/.claude/skills"
 ln -s "$REPO_ROOT/skills/retired-category/retired-skill" "$TMP_PROJECT/.claude/skills/retired-skill"
+# git leaves a retired folder behind when it holds ignored files such as __pycache__
+FAKE_REPO="$TMP_ROOT/repo"
+mkdir -p "$FAKE_REPO/scripts" "$FAKE_REPO/skills/retired-category/leftover-skill/__pycache__"
+cp scripts/install.sh "$FAKE_REPO/scripts/"
+mkdir -p "$TMP_ROOT/leftover/.claude/skills"
+ln -s "$FAKE_REPO/skills/retired-category/leftover-skill" "$TMP_ROOT/leftover/.claude/skills/leftover-skill"
 ln -s /nonexistent/elsewhere "$TMP_PROJECT/.claude/skills/not-ours"
 if bash scripts/install.sh --project "$TMP_PROJECT" >/dev/null 2>&1; then green "installer exits zero"; else red "installer exits zero" "rc=$?"; fi
 want="$(find skills -mindepth 3 -maxdepth 3 -name SKILL.md | wc -l)"
 got="$(find "$TMP_PROJECT/.claude/skills/" -mindepth 2 -maxdepth 2 -path '*/SKILL.md' -follow 2>/dev/null | wc -l)"
 if [[ "$want" -eq "$got" ]]; then green "links every skill"; else red "links every skill" "want $want, got $got"; fi
 if [[ ! -L "$TMP_PROJECT/.claude/skills/retired-skill" ]]; then green "clears a stale link into this repo"; else red "clears a stale link into this repo"; fi
+bash "$FAKE_REPO/scripts/install.sh" --project "$TMP_ROOT/leftover" >/dev/null 2>&1
+if [[ ! -L "$TMP_ROOT/leftover/.claude/skills/leftover-skill" ]]; then green "clears a link to a leftover folder"; else red "clears a link to a leftover folder"; fi
 if [[ -L "$TMP_PROJECT/.claude/skills/not-ours" ]]; then green "leaves other broken links alone"; else red "leaves other broken links alone"; fi
 
 echo
