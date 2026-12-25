@@ -4,6 +4,19 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ---
 
+## [Unreleased]
+
+### Fixed
+
+- `starting-project-session` no longer tells the agent to run `/init`, which can create or rewrite `CLAUDE.md` before the user has approved any edit.
+- `starting-project-session` no longer mistakes the handoff of a similarly named project, such as `app-api` for `app`, for its own.
+
+### Changed
+
+- `starting-project-session` now says when the handoff and the plan disagree, which one it followed, and why.
+
+---
+
 ## [2.0.0] — 2026-12-23
 
 ### Removed
