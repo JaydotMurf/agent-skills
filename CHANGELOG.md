@@ -14,7 +14,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 ### Changed
 
 - `starting-project-session` now says when the handoff and the plan disagree, which one it followed, and why.
-- `handoff` now starts the document with the date and time, and warns the next agent to check branches, PRs, and issues before acting on it.
+- `handoff` now starts the document with the date and time, tells the next agent to check current state before acting on it, and marks unchecked claims as unverified.
 
 ---
 
