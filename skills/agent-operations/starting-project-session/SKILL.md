@@ -42,9 +42,9 @@ Read any of the above that are present. Do not skip a file because it is platfor
 
 Check the OS temporary directory for a handoff left by the `handoff` skill before confirming state. Resolve the temp directory from `$TMPDIR` (falling back to `/tmp`) and the project slug from the basename of the git repo root (`git rev-parse --show-toplevel`, falling back to the current directory), then list the matches, newest first:
 
-    ls -t "${TMPDIR:-/tmp}"/session-handoff-<project-slug>-*.md 2>/dev/null
+    ls -t "${TMPDIR:-/tmp}/session-handoff-<project-slug>-"*.md 2>/dev/null
 
-Use the newest file whose name has the date directly after the slug. A name with more words before the date, such as `<project-slug>-api-2026-...`, belongs to another project: do not read it, but if it is newer than the one you used, or the only match, say between the confirmation block and the go-ahead lines that you passed over it.
+Use the newest file whose name has only a timestamp after the slug, usually like `2026-07-02-153045`. A name with anything else there, such as `<project-slug>-api-<timestamp>`, belongs to another project: do not read it, but if it is newer than the one you used, or the only match, say between the confirmation block and the go-ahead lines that you passed over it.
 
 This mirrors the location and naming convention the `handoff` skill writes to, so the two stay in sync. If a file exists, read it: it is the most recent hand-off from a prior session, and where it conflicts with older roadmap docs it takes precedence. Carry its next-focus and its "suggested skills" into the confirmation block, and record its path. If none exists, note that and continue. This lookup is read-only and changes nothing.
 
