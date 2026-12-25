@@ -21,6 +21,8 @@ Write a handoff document summarising the current conversation so a fresh agent c
 
 Save it to the OS temporary directory — never the current workspace — under a stable, project-scoped name so a fresh session can find it. Resolve the temp directory from `$TMPDIR` (falling back to `/tmp`) and the project slug from the basename of the git repo root (`git rev-parse --show-toplevel`, falling back to the current directory), then write to `${TMPDIR:-/tmp}/session-handoff-<project-slug>-<timestamp>.md` — for example `/tmp/session-handoff-agent-skills-2026-07-02-153045.md`. This is the exact location and naming convention that `starting-project-session` searches on startup, so keep the two in sync.
 
+Start the document with the date and time you wrote it, and tell the next agent that every claim was true then but may have changed: check branches, PRs, and issues before acting on them.
+
 Include a "suggested skills" section that names which skills the next agent should invoke.
 
 Do not duplicate content already captured in other artifacts (PRDs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.
