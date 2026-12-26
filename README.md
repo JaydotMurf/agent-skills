@@ -32,6 +32,8 @@ flowchart TD
     build --> review["/simplify, then /code-review<br/>built into Claude Code"]
 ```
 
+In a cloud session or project thread, install the [build-kit plugin](INSTALLATION.md#cloud-sessions-the-build-kit-plugin) and type `/build-kit:to-prd` instead of `/to-prd`.
+
 Skip any box that adds nothing. A one-line fix needs no spec, and most features need only `/grill-with-docs` and `tdd`.
 
 ### Plan

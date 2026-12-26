@@ -1,0 +1,22 @@
+{
+  "name": "build-kit",
+  "displayName": "Build Kit",
+  "description": "Plan and build skills from agent-skills: interview a plan, write the spec, split it into issues, build test-first, and diagnose bugs.",
+  "author": { "name": "JaydotMurf", "url": "https://github.com/JaydotMurf" },
+  "homepage": "https://github.com/JaydotMurf/agent-skills",
+  "repository": "https://github.com/JaydotMurf/agent-skills",
+  "license": "MIT",
+  "skills": [
+    "./skills/software-engineering/setup-skills",
+    "./skills/software-engineering/wayfinder",
+    "./skills/research-and-thinking/grilling",
+    "./skills/research-and-thinking/grill-with-docs",
+    "./skills/software-engineering/prototype",
+    "./skills/software-engineering/to-prd",
+    "./skills/software-engineering/to-issues",
+    "./skills/testing-and-quality/tdd",
+    "./skills/testing-and-quality/diagnosing-bugs",
+    "./skills/software-engineering/codebase-design",
+    "./skills/software-engineering/domain-modeling"
+  ]
+}

@@ -27,6 +27,23 @@ Nested sub-skills (`<skill>/<sub>/SKILL.md`) install inside their parent and are
 
 ---
 
+## Cloud sessions: the build-kit plugin
+
+Claude Code cloud sessions and project threads do not read `~/.claude/skills` on your computer. The `build-kit` plugin puts the 11 plan and build skills on your claude.ai account, and sessions started after that load them for every repo.
+
+1. Open [Customize > Plugins](https://claude.ai/customize/plugins) and choose Add > Add marketplace.
+2. Enter `JaydotMurf/agent-skills`, then add Build Kit from the list.
+3. Turn on Sync automatically for the marketplace to receive later changes.
+4. Start a new session, because running ones keep the skills they started with.
+
+Plugin skills carry the plugin's name, so `/to-prd` becomes `/build-kit:to-prd`.
+
+Account plugins also sync to the terminal, where the bulk installer may already have linked the same skills. To keep one copy there, run `claude plugin disable build-kit@synced` on that computer.
+
+The other four skills stay out of the plugin. `handoff` and `starting-project-session` pass notes through a temp directory that a new cloud session does not share, `current-info-search` needs an API key, and `attack-surface` is not part of building.
+
+---
+
 ## Manual methods
 
 Use these to install a single skill by hand, or into a harness other than Claude Code (other harnesses use their own skill directory, but the copy step is the same). Newer skills are nested under a category folder; copy the skill's leaf folder, the one that contains `SKILL.md`, regardless of how deep it sits.

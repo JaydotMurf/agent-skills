@@ -7,6 +7,7 @@
 #   - the installer links every skill and clears links to retired ones
 #   - "clean no-key failure": key-guarded scripts exit non-zero with a helpful
 #     message when no key is present (run in a scrubbed env)
+#   - the build-kit plugin lists only skills that exist
 #   - "usage / arg validation": scripts reject missing or malformed arguments
 #     before doing any real work
 #
@@ -75,6 +76,13 @@ if [[ ! -L "$TMP_PROJECT/.claude/skills/retired-skill" ]]; then green "clears a 
 bash "$FAKE_REPO/scripts/install.sh" --project "$TMP_ROOT/leftover" >/dev/null 2>&1
 if [[ ! -L "$TMP_ROOT/leftover/.claude/skills/leftover-skill" ]]; then green "clears a link to a leftover folder"; else red "clears a link to a leftover folder"; fi
 if [[ -L "$TMP_PROJECT/.claude/skills/not-ours" ]]; then green "leaves other broken links alone"; else red "leaves other broken links alone"; fi
+
+echo "== build-kit plugin =="
+missing=0
+while IFS= read -r dir; do
+  [[ "$(sed -n 's/^name: *//p' "$dir/SKILL.md" 2>/dev/null | head -1)" == "$(basename "$dir")" ]] || { missing=$((missing+1)); echo "       bad entry: $dir"; }
+done < <(jq -r '.skills[]' .claude-plugin/plugin.json)
+if [[ "$missing" -eq 0 && "$(jq '.skills | length' .claude-plugin/plugin.json)" -gt 0 ]]; then green "every listed skill exists"; else red "every listed skill exists"; fi
 
 echo
 echo "passed: $pass   failed: $fail"
