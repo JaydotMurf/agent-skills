@@ -13,6 +13,19 @@ Issues and PRDs for this repo live as GitHub issues. Use the `gh` CLI for all op
 
 Infer the repo from `git remote -v` — `gh` does this automatically when run inside a clone.
 
+## When `gh issue` is refused
+
+Claude Code cloud sessions allow only `gh api` REST calls, so `gh issue` and `gh pr` fail there. Use these forms instead, with the owner and repo written out:
+
+- **Create**: `gh api repos/<owner>/<repo>/issues -f title="..." -F body=@<file> -f "labels[]=ready-for-agent"`
+- **Read**: `gh api repos/<owner>/<repo>/issues/<n>`, then `gh api "repos/<owner>/<repo>/issues/<n>/comments?per_page=100"`
+- **List**: `gh api "repos/<owner>/<repo>/issues?state=open&labels=<label>&per_page=100" --jq '.[] | select(.pull_request | not) | {number, title}'`, adding `&page=2` and so on until a page is empty. This endpoint returns pull requests too, which the filter drops.
+- **Comment**: `gh api repos/<owner>/<repo>/issues/<n>/comments -F body=@<file>`
+- **Add a label**: `gh api repos/<owner>/<repo>/issues/<n>/labels -f "labels[]=<label>"`
+- **Remove a label**: `gh api -X DELETE repos/<owner>/<repo>/issues/<n>/labels/<label>`
+- **Assign**: `gh api repos/<owner>/<repo>/issues/<n>/assignees -f "assignees[]=<login>"`
+- **Close**: `gh api -X PATCH repos/<owner>/<repo>/issues/<n> -f state=closed`
+
 ## Issue and pull request numbers
 
 GitHub shares one number space across issues and PRs, so a bare `#42` may be either — resolve with `gh pr view 42` and fall back to `gh issue view 42`.

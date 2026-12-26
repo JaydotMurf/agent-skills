@@ -6,6 +6,12 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+### Added
+
+- `build-kit`, a plugin holding the 11 plan and build skills, so cloud sessions and project threads can load them. See INSTALLATION.md.
+- `setup-skills` now records `gh api` forms for GitHub issues, because cloud sessions refuse `gh issue`.
+- A test that every skill the plugin lists exists.
+
 ### Fixed
 
 - `starting-project-session` no longer tells the agent to run `/init`, which can create or rewrite `CLAUDE.md` before the user has approved any edit.

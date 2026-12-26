@@ -1,0 +1,12 @@
+{
+  "name": "jaydotmurf-skills",
+  "owner": { "name": "JaydotMurf", "url": "https://github.com/JaydotMurf" },
+  "description": "Plugins built from the agent-skills library.",
+  "plugins": [
+    {
+      "name": "build-kit",
+      "source": "./",
+      "description": "Plan and build skills: interview a plan, write the spec, split it into issues, build test-first, and diagnose bugs."
+    }
+  ]
+}
