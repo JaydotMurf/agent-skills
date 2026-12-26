@@ -15,16 +15,20 @@ Infer the repo from `git remote -v` — `gh` does this automatically when run in
 
 ## When `gh issue` is refused
 
-Claude Code cloud sessions allow only `gh api` REST calls, so `gh issue` and `gh pr` fail there. Use these forms instead, with the owner and repo written out:
+Claude Code cloud sessions allow only `gh api` REST calls, so `gh issue` and `gh pr` fail there. In that case, use the matching form below for every `gh issue` and `gh pr` command in this file, including the ones under Wayfinding operations. Write the owner and repo out, and keep substituted values in single quotes so the shell does not expand them.
 
-- **Create**: `gh api repos/<owner>/<repo>/issues -f title="..." -F body=@<file> -f "labels[]=ready-for-agent"`
-- **Read**: `gh api repos/<owner>/<repo>/issues/<n>`, then `gh api "repos/<owner>/<repo>/issues/<n>/comments?per_page=100"`
-- **List**: `gh api "repos/<owner>/<repo>/issues?state=open&labels=<label>&per_page=100" --jq '.[] | select(.pull_request | not) | {number, title}'`, adding `&page=2` and so on until a page is empty. This endpoint returns pull requests too, which the filter drops.
-- **Comment**: `gh api repos/<owner>/<repo>/issues/<n>/comments -F body=@<file>`
-- **Add a label**: `gh api repos/<owner>/<repo>/issues/<n>/labels -f "labels[]=<label>"`
-- **Remove a label**: `gh api -X DELETE repos/<owner>/<repo>/issues/<n>/labels/<label>`
-- **Assign**: `gh api repos/<owner>/<repo>/issues/<n>/assignees -f "assignees[]=<login>"`
-- **Close**: `gh api -X PATCH repos/<owner>/<repo>/issues/<n> -f state=closed`
+- Create: `gh api repos/<owner>/<repo>/issues -f title='<title>' -F body=@<file> -f 'labels[]=<label>'`, with the label this repo uses for the role, or `wayfinder:map` for a map.
+- Read: `gh api repos/<owner>/<repo>/issues/<n>` for the title, body, and labels.
+- Read comments: `gh api 'repos/<owner>/<repo>/issues/<n>/comments?per_page=100&page=1'`, raising `page` until a page comes back empty.
+- List: `gh api -X GET repos/<owner>/<repo>/issues -f state=open -f labels='<label>' -F per_page=100 -F page=1 --jq '.[] | select(.pull_request | not) | {number, title, body, labels: [.labels[].name], assignees: [.assignees[].login]}'`, raising `page` until the unfiltered response is empty.
+- Tell an issue from a pull request: `gh api repos/<owner>/<repo>/issues/<n> --jq 'has("pull_request")'` prints `true` for a pull request.
+- Comment: `gh api repos/<owner>/<repo>/issues/<n>/comments -F body=@<file>`
+- Add a label: `gh api repos/<owner>/<repo>/issues/<n>/labels -f 'labels[]=<label>'`
+- Remove a label: `gh api -X DELETE 'repos/<owner>/<repo>/issues/<n>/labels/<url-encoded label>'`
+- Assign: `gh api repos/<owner>/<repo>/issues/<n>/assignees -f 'assignees[]=<login>'`, with your own login from `gh api user --jq .login`.
+- Close: `gh api -X PATCH repos/<owner>/<repo>/issues/<n> -f state=closed`
+
+If a create or comment call fails without a clear answer, check whether it went through before sending it again.
 
 ## Issue and pull request numbers
 

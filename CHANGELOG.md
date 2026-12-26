@@ -8,7 +8,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ### Added
 
-- `build-kit`, a plugin holding the 11 plan and build skills, so cloud sessions and project threads can load them. See INSTALLATION.md.
+- `build-kit`, a plugin holding the 11 plan and build skills, so cloud sessions and project threads can load them (see INSTALLATION.md).
 - `setup-skills` now records `gh api` forms for GitHub issues, because cloud sessions refuse `gh issue`.
 - A test that every skill the plugin lists exists.
 
